@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Apply to sell your certified organic produce on GreenHarvest or contact our customer support team." />
+  <title>Sell &amp; Contact | GreenHarvest Organic</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Aligned Dark Top Header -->
+  <header class="site-header dark-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" fill="#e6c477"/>
+        </svg>
+        Green<span>Harvest</span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Marketplace</a></li>
+          <li><a href="farmers.html">Our Growers</a></li>
+          <li><a href="contact.html" aria-current="page">Sell &amp; Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <form action="products.html" method="get" class="header-search" role="search">
+          <label for="header-search-input" class="sr-only">Search products</label>
+          <input type="search" id="header-search-input" name="q" placeholder="Search products..." />
+        </form>
+        <button type="button" class="basket-btn" id="open-basket" aria-label="Open shopping basket">
+          Basket (<span id="basket-count">0</span>)
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+  
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h1>Partner With Us or Get in Touch</h1>
+          <p>Whether you are a certified grower looking to list your harvest or a shopper with a delivery question, we are here to help.</p>
+        </div>
+
+        <div class="contact-layout">
+          <!-- Interactive Form with JS Validation -->
+          <div class="card form-card">
+            <h2>Send an Inquiry</h2>
+            <form id="contact-form" novalidate>
+              <div class="form-group">
+                <label for="inquiry-type">Inquiry Type *</label>
+                <select id="inquiry-type" name="inquiryType" required>
+                  <option value="customer">Customer Order &amp; Delivery Support</option>
+                  <option value="vendor">Apply to Sell as an Organic Grower</option>
+                  <option value="wholesale">Cafe / Restaurant Wholesale</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="full-name">Full Name *</label>
+                <input type="text" id="full-name" name="fullName" placeholder="e.g., Sarah Jenkins" required />
+                <span class="error-msg" id="name-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address *</label>
+                <input type="email" id="email" name="email" placeholder="sarah@example.com.au" required />
+                <span class="error-msg" id="email-error" aria-live="polite"></span>
+              </div>
+
+              <div class="form-group">
+                <label for="certification-id">Organic Certification Number (Optional for Shoppers)</label>
+                <input type="text" id="certification-id" name="certificationId" placeholder="e.g., ACO #10482" />
+              </div>
+
+              <div class="form-group">
+                <label for="message">Message (Minimum 15 characters) *</label>
+                <textarea id="message" name="message" rows="4" placeholder="Tell us about your order or farm produce..." required></textarea>
+                <span class="error-msg" id="message-error" aria-live="polite"></span>
+              </div>
+
+              <button type="submit" class="btn btn-primary">Submit Message</button>
+
+              <div id="form-feedback" class="form-feedback" role="status" aria-live="polite"></div>
+            </form>
+          </div>
+
+          <!-- Accessible FAQ Accordion -->
+          <div class="faq-column">
+            <h2>Frequently Asked Questions</h2>
+
+            <details class="faq-item" open>
+              <summary>How do you verify organic certification?</summary>
+              <p>Every vendor must upload a current certificate from an accredited Australian body (ACO, NASAA, or Aus-Qual) before listing products on our marketplace.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>Which areas do you deliver to?</summary>
+              <p>We currently offer carbon-offset chilled delivery across Greater Sydney, Melbourne, Brisbane, and regional hubs along the Hume and Pacific corridors.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>What commission do growers pay?</summary>
+              <p>Growers keep 82% of the retail price—more than double typical supermarket farmgate returns—with weekly direct bank settlements.</p>
+            </details>
+
+            <details class="faq-item">
+              <summary>How does crate return work?</summary>
+              <p>Leave your empty wooden delivery crate outside on your next scheduled delivery day and our driver will swap it for your fresh box.</p>
+            </details>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Shopping Basket Drawer -->
+  <aside id="basket-drawer" class="basket-drawer" aria-label="Shopping Basket" aria-hidden="true">
+    <div class="basket-header">
+      <h2>Your Basket</h2>
+      <button type="button" class="nav-toggle" id="close-basket" aria-label="Close shopping basket">Close</button>
+    </div>
+
+    <div id="basket-items" class="basket-items">
+      <p>Your organic basket is currently empty.</p>
+    </div>
+
+    <div class="basket-footer">
+      <div class="basket-total">
+        <span>Total:</span>
+        <span id="basket-total">$0.00</span>
+      </div>
+      <a href="products.html" class="btn btn-primary" style="width: 100%; text-align: center;">Shop Marketplace</a>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>GreenHarvest Marketplace</h3>
+        <p>Connecting conscious households with certified organic Australian growers.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="products.html">Shop Marketplace</a></p>
+        <p><a href="farmers.html">Partner Farms</a></p>
+        <p><a href="contact.html">Become a Vendor</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>hello@greenharvest.com.au</p>
+        <p>Sydney, NSW, Australia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

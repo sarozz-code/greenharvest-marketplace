@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="GreenHarvest Organic Marketplace — Direct-from-farm certified organic produce, pantry staples, and natural skincare." />
+  <title>GreenHarvest | Organic Products Marketplace</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <!-- Accessibility Skip Link -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+
+  <!-- Aligned Dark Top Header -->
+  <header class="site-header dark-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" fill="#e6c477"/>
+        </svg>
+        Green<span>Harvest</span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="products.html">Marketplace</a></li>
+          <li><a href="farmers.html">Our Growers</a></li>
+          <li><a href="contact.html">Sell &amp; Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <form action="products.html" method="get" class="header-search" role="search">
+          <label for="header-search-input" class="sr-only">Search products</label>
+          <input type="search" id="header-search-input" name="q" placeholder="Search products..." />
+        </form>
+        <button type="button" class="basket-btn" id="open-basket" aria-label="Open shopping basket">
+          Basket (<span id="basket-count">0</span>)
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="main-content" class="page-flow">
+    <!-- Aligned Immersive Dark Farm Hero Section -->
+    <section class="hero dark-hero-banner">
+      <div class="hero-image-side" aria-hidden="true"></div>
+      <div class="container hero-aligned-container">
+        <div class="hero-text-side">
+          <span class="hero-badge gold-badge">100% Certified Organic Australia</span>
+          <h1 class="hero-headline">Earth-First Food,<br><span>Direct From Local Farms.</span></h1>
+          <p class="hero-lead">
+            Shop daily farm harvests, artisan pantry staples, and natural botanical care sourced transparently from family growers across NSW, VIC, &amp; QLD.
+          </p>
+          <div class="hero-buttons">
+            <a href="products.html" class="btn btn-terracotta">Shop Seasonal Harvest</a>
+            <a href="farmers.html" class="btn btn-outline-light">Meet the Farmers</a>
+          </div>
+          <div class="hero-badges-row">
+            <span><svg class="icon-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg> Direct From Farm</span>
+            <span>&bull;</span>
+            <span>Next-Day Delivery</span>
+            <span>&bull;</span>
+            <span>Zero Synthetic Inputs</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Categories -->
+    <section class="section categories-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Shop by Organic Category</h2>
+          <p>Every product is independently verified for soil health and zero synthetic pesticides.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div>
+              <p class="card-tag">Harvested Daily</p>
+              <h3>Fresh Produce Boxes</h3>
+              <p>Crisp seasonal vegetables, heirloom fruits, and aromatic herbs picked within 24 hours of delivery.</p>
+            </div>
+            <a href="products.html?category=produce" class="btn btn-outline">Browse Produce</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <p class="card-tag">Zero-Waste Refills</p>
+              <h3>Pantry &amp; Whole Grains</h3>
+              <p>Stone-milled flours, raw bush honey, cold-pressed olive oils, and heirloom legumes in compostable packs.</p>
+            </div>
+            <a href="products.html?category=pantry" class="btn btn-outline">Browse Pantry</a>
+          </article>
+
+          <article class="card">
+            <div>
+              <p class="card-tag">Cruelty-Free</p>
+              <h3>Botanical Skincare</h3>
+              <p>Cold-processed soaps, native Kakadu plum serums, and soothing balms crafted without synthetic fragrances.</p>
+            </div>
+            <a href="products.html?category=skincare" class="btn btn-outline">Browse Skincare</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seasonal Box Spotlight -->
+    <section class="section spotlight-section">
+      <div class="container">
+        <div class="spotlight-banner">
+          <h2>Weekly Harvest Box — Save 15% on Farm Bundles</h2>
+          <p>
+            Curated every Tuesday morning with 12 varieties of peak-season fruit and vegetables from Hunter Valley and Southern Highlands orchards.
+          </p>
+          <a href="products.html" class="btn btn-outline" style="background-color: #ffffff;">Order This Week's Box</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why GreenHarvest -->
+    <section class="section values-section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why Shop With GreenHarvest</h2>
+          <p>Transparent pricing that puts 82 cents of every dollar directly back into family farms.</p>
+        </div>
+
+        <div class="card-grid">
+          <article class="card">
+            <div>
+              <p class="card-tag">Verified Origin</p>
+              <h3>ACO &amp; NASAA Certified</h3>
+              <p>Full batch traceability so you can see the exact farm, harvest date, and soil certification for every item.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <p class="card-tag">Low Carbon</p>
+              <h3>Plastic-Free Packaging</h3>
+              <p>Delivered in returnable wooden crates and home-compostable cellulose wraps across metro areas.</p>
+            </div>
+          </article>
+
+          <article class="card">
+            <div>
+              <p class="card-tag">Fair Trade</p>
+              <h3>Direct Grower Payouts</h3>
+              <p>No supermarket markups—farmers set fair seasonal prices that sustain regenerative agriculture.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Shopping Basket Drawer -->
+  <aside id="basket-drawer" class="basket-drawer" aria-label="Shopping Basket" aria-hidden="true">
+    <div class="basket-header">
+      <h2>Your Basket</h2>
+      <button type="button" class="nav-toggle" id="close-basket" aria-label="Close shopping basket">Close</button>
+    </div>
+
+    <div id="basket-items" class="basket-items">
+      <p>Your organic basket is currently empty.</p>
+    </div>
+
+    <div class="basket-footer">
+      <div class="basket-total">
+        <span>Total:</span>
+        <span id="basket-total">$0.00</span>
+      </div>
+      <a href="products.html" class="btn btn-primary" style="width: 100%; text-align: center;">Continue Shopping</a>
+    </div>
+  </aside>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>GreenHarvest Marketplace</h3>
+        <p>Connecting conscious households with certified organic Australian growers.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="products.html">Shop Marketplace</a></p>
+        <p><a href="farmers.html">Partner Farms</a></p>
+        <p><a href="contact.html">Become a Vendor</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>hello@greenharvest.com.au</p>
+        <p>Sydney, NSW, Australia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

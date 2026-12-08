@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Browse certified organic produce, pantry staples, and botanical skincare on GreenHarvest." />
+  <title>Marketplace | GreenHarvest Organic</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+<!-- Aligned Dark Top Header -->
+  <header class="site-header dark-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand-logo">
+        <svg class="brand-icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z" fill="#e6c477"/>
+        </svg>
+        Green<span>Harvest</span>
+      </a>
+
+      <nav id="primary-nav" class="primary-nav" aria-label="Main Navigation">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html" aria-current="page">Marketplace</a></li>
+          <li><a href="farmers.html">Our Growers</a></li>
+          <li><a href="contact.html">Sell &amp; Contact</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <form action="products.html" method="get" class="header-search" role="search">
+          <label for="header-search-input" class="sr-only">Search products</label>
+          <input type="search" id="header-search-input" name="q" placeholder="Search products..." />
+        </form>
+        <button type="button" class="basket-btn" id="open-basket" aria-label="Open shopping basket">
+          Basket (<span id="basket-count">0</span>)
+        </button>
+        <button type="button" class="nav-toggle" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+          Menu
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h1>Organic Marketplace</h1>
+          <p>Filter by category or search our seasonal farm harvest.</p>
+        </div>
+
+        <div class="filter-bar" role="region" aria-label="Product Filters">
+          <div class="filter-buttons" role="group" aria-label="Filter by category">
+            <button type="button" class="btn btn-primary filter-btn is-active" data-category="all">All Products</button>
+            <button type="button" class="btn btn-outline filter-btn" data-category="produce">Fresh Produce</button>
+            <button type="button" class="btn btn-outline filter-btn" data-category="pantry">Pantry &amp; Grains</button>
+            <button type="button" class="btn btn-outline filter-btn" data-category="skincare">Botanical Skincare</button>
+          </div>
+
+          <div class="search-box">
+            <label for="product-search" class="sr-only">Search organic products</label>
+            <input type="search" id="product-search" placeholder="Search honey, tomatoes, serum..." />
+          </div>
+        </div>
+
+        <p id="results-count" class="results-status" aria-live="polite">Showing 6 organic products</p>
+
+        <div id="product-grid" class="card-grid">
+          <!-- Card 1 -->
+          <article class="card product-card" data-category="produce" data-name="Heirloom Truss Tomatoes">
+            <div>
+              <img src="assets/images/tomatoes.webp" alt="Ripe red heirloom truss tomatoes harvested on the vine" class="product-img" loading="lazy" />
+              <p class="card-tag">
+                <svg class="icon-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+                Produce &bull; ACO Certified
+              </p>
+              <h3>Heirloom Truss Tomatoes (1kg)</h3>
+              <p>Vine-ripened in rich volcanic soil in the Southern Highlands. Sweet, aromatic, and pesticide-free.</p>
+            </div>
+            <div class="product-footer">
+              <span class="price">$8.50</span>
+              <button type="button" class="btn btn-primary add-to-basket" data-id="prod-1" data-name="Heirloom Truss Tomatoes (1kg)" data-price="8.50">
+                Add to Basket
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2 -->
+          <article class="card product-card" data-category="produce" data-name="Seasonal Organic Veg Box">
+            <div>
+              <img src="assets/images/veg-box.webp" alt="Wooden harvest box filled with fresh organic carrots, greens, and potatoes" class="product-img" loading="lazy" />
+              <p class="card-tag">
+                <svg class="icon-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+                Produce &bull; Best Seller
+              </p>
+              <h3>Seasonal Organic Veg Box</h3>
+              <p>Weekly harvest bundle featuring baby spinach, Dutch cream potatoes, carrots, broccoli, and herbs.</p>
+            </div>
+            <div class="product-footer">
+              <span class="price">$42.00</span>
+              <button type="button" class="btn btn-primary add-to-basket" data-id="prod-2" data-name="Seasonal Organic Veg Box" data-price="42.00">
+                Add to Basket
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 3 -->
+          <article class="card product-card" data-category="pantry" data-name="Raw Yellow Box Bush Honey">
+            <div>
+              <img src="assets/images/honey.webp" alt="Glass jar of golden raw Australian bush honey" class="product-img" loading="lazy" />
+              <p class="card-tag">
+                <svg class="icon-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+                Pantry &bull; Unheated
+              </p>
+              <h3>Raw Yellow Box Bush Honey (500g)</h3>
+              <p>Cold-extracted eucalyptus honey harvested from chemical-free bushland apiaries in Mudgee, NSW.</p>
+            </div>
+            <div class="product-footer">
+              <span class="price">$16.00</span>
+              <button type="button" class="btn btn-primary add-to-basket" data-id="prod-3" data-name="Raw Yellow Box Bush Honey (500g)" data-price="16.00">
+                Add to Basket
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 4 -->
+          <article class="card product-card" data-category="pantry" data-name="Stone-Milled Spelt Flour">
+            <div>
+              <img src="assets/images/flour.webp" alt="Stone-milled organic wholegrain spelt flour and wheat stalks" class="product-img" loading="lazy" />
+              <p class="card-tag">
+                <svg class="icon-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+                Pantry &bull; Zero Waste
+              </p>
+              <h3>Stone-Milled Spelt Flour (1.5kg)</h3>
+              <p>Ancient wholegrain wheat grown without synthetic fertilizers, packed in a home-compostable bag.</p>
+            </div>
+            <div class="product-footer">
+              <span class="price">$11.20</span>
+              <button type="button" class="btn btn-primary add-to-basket" data-id="prod-4" data-name="Stone-Milled Spelt Flour (1.5kg)" data-price="11.20">
+                Add to Basket
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 5 -->
+          <article class="card product-card" data-category="skincare" data-name="Kakadu Plum Vitamin C Serum">
+            <div>
+              <img src="assets/images/serum.webp" alt="Amber glass dropper bottle of botanical Kakadu plum facial serum" class="product-img" loading="lazy" />
+              <p class="card-tag">
+                <svg class="icon-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+                Skincare &bull; Wild Harvested
+              </p>
+              <h3>Kakadu Plum Vitamin C Serum (30ml)</h3>
+              <p>Cold-pressed botanical facial oil rich in native antioxidants to brighten and hydrate sensitive skin.</p>
+            </div>
+            <div class="product-footer">
+              <span class="price">$34.00</span>
+              <button type="button" class="btn btn-primary add-to-basket" data-id="prod-5" data-name="Kakadu Plum Vitamin C Serum (30ml)" data-price="34.00">
+                Add to Basket
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 6 -->
+          <article class="card product-card" data-category="skincare" data-name="Oatmeal and Calendula Balm">
+            <div>
+              <img src="assets/images/balm.webp" alt="Small jar of organic oatmeal and calendula soothing skin balm" class="product-img" loading="lazy" />
+              <p class="card-tag">
+                <svg class="icon-leaf" viewBox="0 0 24 24" aria-hidden="true"><path d="M17 8C8 10 5.9 16.17 3.82 21.34l1.89.66.95-2.3c.48.17.98.3 1.34.3C19 20 22 3 22 3c-1 2-8 2.25-13 3.25S2 11.5 2 13.5s1.75 3.75 1.75 3.75C7 8 17 8 17 8Z"/></svg>
+                Skincare &bull; Cruelty-Free
+              </p>
+              <h3>Oatmeal &amp; Calendula Balm (60g)</h3>
+              <p>Soothing organic beeswax and calendula salve handcrafted in small batches for dry hands and body.</p>
+            </div>
+            <div class="product-footer">
+              <span class="price">$19.50</span>
+              <button type="button" class="btn btn-primary add-to-basket" data-id="prod-6" data-name="Oatmeal &amp; Calendula Balm (60g)" data-price="19.50">
+                Add to Basket
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Slide-Over Shopping Basket Drawer -->
+  <aside id="basket-drawer" class="basket-drawer" aria-label="Shopping Basket" aria-hidden="true">
+    <div class="basket-header">
+      <h2>Your Basket</h2>
+      <button type="button" class="nav-toggle" id="close-basket" aria-label="Close shopping basket">Close</button>
+    </div>
+
+    <div id="basket-items" class="basket-items">
+      <p>Your organic basket is currently empty.</p>
+    </div>
+
+    <div class="basket-footer">
+      <div class="basket-total">
+        <span>Total:</span>
+        <span id="basket-total">$0.00</span>
+      </div>
+      <button type="button" id="checkout-btn" class="btn btn-primary" style="width: 100%;">Proceed to Checkout</button>
+    </div>
+  </aside>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <h3>GreenHarvest Marketplace</h3>
+        <p>Connecting conscious households with certified organic Australian growers.</p>
+      </div>
+      <div>
+        <h3>Quick Links</h3>
+        <p><a href="products.html">Shop Marketplace</a></p>
+        <p><a href="farmers.html">Partner Farms</a></p>
+        <p><a href="contact.html">Become a Vendor</a></p>
+      </div>
+      <div>
+        <h3>Contact</h3>
+        <p>hello@greenharvest.com.au</p>
+        <p>Sydney, NSW, Australia</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>

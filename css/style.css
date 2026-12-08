@@ -1,0 +1,1067 @@
+/* ==========================================================================
+   1. CSS Variables & Reset (Mobile-First Base: 0px - 480px)
+   ========================================================================== */
+:root {
+  --color-primary: #1b4332;       /* Deep Forest Green (11.4:1 contrast on alabaster) */
+  --color-primary-dark: #122e22;
+  --color-accent: #9a3412;        /* Warm Terracotta (7.1:1 contrast on alabaster) */
+  --color-bg: #faf9f6;            /* Warm Alabaster background */
+  --color-surface: #ffffff;       /* Pure White cards */
+  --color-text: #1f2937;          /* Charcoal Slate body text */
+  --color-text-muted: #4b5563;
+  --color-border: #d1d5db;
+  --radius: 0.5rem;
+  --shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --transition: 0.25s ease;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--color-primary);
+  line-height: 1.25;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: 100%;
+  padding: 0 1.25rem;
+  margin: 0 auto;
+}
+
+/* Accessibility: Keyboard Skip Link & Focus Outlines */
+.skip-link {
+  position: absolute;
+  left: -9999px;
+}
+.skip-link:focus {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1000;
+  padding: 0.75rem 1rem;
+  background-color: var(--color-primary);
+  color: #ffffff;
+  font-weight: 600;
+  border-radius: var(--radius);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 2px;
+}
+
+/* ==========================================================================
+   2. Header & Mobile Navigation
+   ========================================================================== */
+.site-header {
+  background-color: var(--color-surface);
+  border-bottom: 1px solid var(--color-border);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.brand-logo {
+  font-family: Georgia, serif;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--color-primary);
+  text-decoration: none;
+}
+
+.brand-logo span {
+  color: var(--color-accent);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.nav-toggle,
+.basket-btn {
+  padding: 0.5rem 0.85rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  cursor: pointer;
+  border: 1px solid var(--color-primary);
+}
+
+.nav-toggle {
+  background-color: transparent;
+  color: var(--color-primary);
+}
+
+.basket-btn {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* Collapsible Mobile Menu */
+.primary-nav {
+  display: none;
+  width: 100%;
+  margin-top: 1rem;
+  border-top: 1px solid var(--color-border);
+  padding-top: 0.75rem;
+}
+
+.primary-nav.is-open {
+  display: block;
+}
+
+.primary-nav ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.primary-nav a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  color: var(--color-text);
+  font-weight: 500;
+  border-radius: var(--radius);
+}
+
+.primary-nav a:hover,
+.primary-nav a[aria-current="page"] {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   3. Buttons & Reusable Cards
+   ========================================================================== */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.4rem;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: var(--radius);
+  border: none;
+  cursor: pointer;
+  transition: background-color var(--transition);
+}
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-primary-dark);
+}
+
+.btn-outline {
+  background-color: transparent;
+  color: var(--color-primary);
+  border: 2px solid var(--color-primary);
+}
+
+.btn-outline:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   4. Main Page Sections (Flexbox Flow for Responsive Reordering)
+   ========================================================================== */
+.page-flow {
+  display: flex;
+  flex-direction: column;
+}
+
+.hero {
+  background: linear-gradient(135deg, #e8f3ee 0%, #faf9f6 100%);
+  padding: 3rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.hero-badge {
+  display: inline-block;
+  background-color: var(--color-accent);
+  color: #ffffff;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 0.25rem 0.65rem;
+  border-radius: 999px;
+  margin-bottom: 1rem;
+}
+
+.hero h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.hero p {
+  font-size: 1.05rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.5rem;
+  max-width: 60ch;
+}
+
+.hero-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.section {
+  padding: 3rem 0;
+}
+
+.section-header {
+  margin-bottom: 1.75rem;
+}
+
+.section-header h2 {
+  font-size: 1.65rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Grid for Categories & Featured Harvests */
+.card-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.card {
+  width: 100%; /* 1 column on mobile (0 - 480px) */
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1.5rem;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.card-tag {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--color-accent);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.card h3 {
+  font-size: 1.25rem;
+  margin-bottom: 0.5rem;
+}
+
+.card p {
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+/* Seasonal Spotlight Banner */
+.spotlight-banner {
+  background-color: var(--color-primary);
+  color: #ffffff;
+  border-radius: var(--radius);
+  padding: 2rem 1.5rem;
+}
+
+.spotlight-banner h2 {
+  color: #ffffff;
+  margin-bottom: 0.75rem;
+}
+
+.spotlight-banner p {
+  color: #e5e7eb;
+  margin-bottom: 1.25rem;
+  max-width: 65ch;
+}
+
+/* ==========================================================================
+   5. Shopping Basket Drawer (Slide-Over Modal)
+   ========================================================================== */
+.basket-drawer {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: 100%;
+  max-width: 380px;
+  height: 100vh;
+  background-color: var(--color-surface);
+  border-left: 1px solid var(--color-border);
+  box-shadow: -4px 0 20px rgba(0, 0, 0, 0.15);
+  z-index: 200;
+  padding: 1.5rem;
+  display: none;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.basket-drawer.is-open {
+  display: flex;
+}
+
+.basket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid var(--color-border);
+  padding-bottom: 1rem;
+}
+
+.basket-items {
+  flex: 1;
+  overflow-y: auto;
+  padding: 1rem 0;
+}
+
+.basket-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.basket-footer {
+  border-top: 1px solid var(--color-border);
+  padding-top: 1rem;
+}
+
+.basket-total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.15rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* ==========================================================================
+   6. Footer
+   ========================================================================== */
+.site-footer {
+  background-color: var(--color-primary);
+  color: #e5e7eb;
+  padding: 2.5rem 0;
+  margin-top: 3rem;
+}
+
+.footer-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: space-between;
+}
+
+.site-footer h3 {
+  color: #ffffff;
+  font-size: 1.1rem;
+  margin-bottom: 0.5rem;
+}
+
+.site-footer a {
+  color: #e5e7eb;
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   7. Tablet Breakpoint (min-width: 481px)
+   ========================================================================== */
+@media screen and (min-width: 481px) {
+  .card {
+    width: calc(50% - 0.625rem); /* 2 columns on tablets */
+  }
+}
+
+/* ==========================================================================
+   8. Laptop & Desktop Breakpoint (min-width: 769px)
+   ========================================================================== */
+@media screen and (min-width: 769px) {
+  .nav-toggle {
+    display: none; /* Hide mobile menu button on desktop */
+  }
+
+  .primary-nav {
+    display: block;
+    width: auto;
+    margin-top: 0;
+    border-top: none;
+    padding-top: 0;
+  }
+
+  .primary-nav ul {
+    flex-direction: row;
+    gap: 0.5rem;
+  }
+
+  .hero h1 {
+    font-size: 2.75rem;
+  }
+
+  .card {
+    width: calc(33.333% - 0.85rem); /* 3 columns on desktop */
+  }
+
+  /* Lecture 2b Flexbox Reordering on Desktop */
+  .hero { order: 1; }
+  .categories-section { order: 2; }
+  .spotlight-section { order: 3; }
+  .values-section { order: 4; }
+}
+
+/* ==========================================================================
+   9. Large Desktop Breakpoint (min-width: 1280px)
+   ========================================================================== */
+@media screen and (min-width: 1280px) {
+  .container {
+    max-width: 1200px;
+  }
+}
+
+/* ==========================================================================
+   10. Marketplace Filters, Product Footer & Accessibility Helpers
+   ========================================================================== */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+}
+
+.filter-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.search-box input {
+  width: 100%;
+  max-width: 340px;
+  padding: 0.65rem 0.9rem;
+  font-size: 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.results-status {
+  font-size: 0.95rem;
+  color: var(--color-text-muted);
+  margin-bottom: 1.25rem;
+}
+
+.product-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.price {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+@media screen and (min-width: 769px) {
+  .filter-bar {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+
+/* ==========================================================================
+   11. Contact Form, FAQ Accordions & Media Styles
+   ========================================================================== */
+.contact-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.form-card,
+.faq-column {
+  width: 100%;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1.15rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+  color: var(--color-text);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  padding: 0.65rem 0.85rem;
+  font-size: 1rem;
+  font-family: inherit;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+}
+
+.error-msg {
+  color: #b91c1c;
+  font-size: 0.85rem;
+  font-weight: 600;
+  min-height: 1.2rem;
+  margin-top: 0.25rem;
+}
+
+.form-feedback {
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+.form-feedback.is-success {
+  padding: 0.85rem 1rem;
+  background-color: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #10b981;
+  border-radius: var(--radius);
+}
+
+.faq-column h2 {
+  margin-bottom: 1rem;
+}
+
+.faq-item {
+  background-color: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.85rem;
+}
+
+.faq-item summary {
+  font-weight: 700;
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.faq-item p {
+  margin-top: 0.75rem;
+  color: var(--color-text-muted);
+}
+
+.media-box {
+  margin: 1.25rem 0;
+  border-radius: var(--radius);
+  overflow: hidden;
+  background-color: #0f291e;
+}
+
+.transcript-box {
+  background-color: rgba(255, 255, 255, 0.12);
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+}
+
+.transcript-box summary {
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.transcript-box p {
+  margin-top: 0.65rem;
+  margin-bottom: 0;
+}
+
+@media screen and (min-width: 769px) {
+  .contact-layout {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .form-card {
+    width: 55%;
+  }
+
+  .faq-column {
+    width: 45%;
+  }
+}
+
+/* ==========================================================================
+   12. Basket Drawer Quantity & Remove Controls
+   ========================================================================== */
+#close-basket {
+  display: inline-block;
+}
+
+.basket-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.qty-btn {
+  padding: 0.25rem 0.6rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  border-radius: var(--radius);
+  border: 1px solid var(--color-primary);
+  background-color: var(--color-surface);
+  color: var(--color-primary);
+  cursor: pointer;
+}
+
+.qty-btn:hover {
+  background-color: var(--color-primary);
+  color: #ffffff;
+}
+
+.remove-btn {
+  padding: 0.25rem 0.55rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: var(--radius);
+  border: 1px solid #b91c1c;
+  background-color: transparent;
+  color: #b91c1c;
+  cursor: pointer;
+  margin-left: 0.25rem;
+}
+
+.remove-btn:hover {
+  background-color: #b91c1c;
+  color: #ffffff;
+}
+
+/* ==========================================================================
+   13. Rich Media Product Images & Vector SVG Icons
+   ========================================================================== */
+.product-img {
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  border-radius: calc(var(--radius) - 2px);
+  margin-bottom: 1rem;
+  background-color: #e8f3ee;
+}
+
+.icon-leaf {
+  width: 14px;
+  height: 14px;
+  fill: currentColor;
+  display: inline-block;
+  vertical-align: -2px;
+  margin-right: 0.25rem;
+}
+
+/* ==========================================================================
+   14. Homepage Split Hero Image Layout
+   ========================================================================== */
+.hero-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.hero-img {
+  width: 100%;
+  max-height: 360px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+@media screen and (min-width: 769px) {
+  .hero-layout {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .hero-content {
+    width: 54%;
+  }
+
+  .hero-media {
+    width: 44%;
+  }
+}
+
+/* ==========================================================================
+   15. Aligned Dark Top Bar & Split Hero Grid
+   ========================================================================== */
+.site-header.dark-header {
+  background-color: #133324;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.site-header.dark-header .brand-logo {
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.brand-icon {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.site-header.dark-header .brand-logo span {
+  color: #e6c477;
+}
+
+.site-header.dark-header .nav-toggle {
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.4);
+}
+
+.site-header.dark-header .basket-btn {
+  background-color: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 999px;
+  padding: 0.45rem 1rem;
+}
+
+.site-header.dark-header .basket-btn:hover {
+  background-color: rgba(255, 255, 255, 0.18);
+}
+
+.site-header.dark-header .primary-nav a {
+  color: #e5e7eb;
+  font-size: 0.95rem;
+}
+
+.site-header.dark-header .primary-nav a:hover,
+.site-header.dark-header .primary-nav a[aria-current="page"] {
+  color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+
+/* Header Search Pill (hidden on small phones, visible on desktop) */
+.header-search {
+  display: none;
+}
+
+.header-search input {
+  background-color: rgba(255, 255, 255, 0.1);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 999px;
+  padding: 0.42rem 0.95rem;
+  color: #ffffff;
+  font-size: 0.9rem;
+  width: 190px;
+}
+
+.header-search input::placeholder {
+  color: #cbd5e1;
+}
+
+/* Mobile Navigation Ordering */
+.site-header.dark-header .primary-nav {
+  order: 3;
+}
+
+/* Aligned Split Hero Section */
+.hero.dark-hero-banner {
+  background: #133324;
+  padding: 0;
+  border-bottom: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-aligned-container {
+  position: relative;
+  z-index: 2;
+}
+
+.hero-text-side {
+  padding: 3.5rem 0;
+  color: #fdfbf7;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.hero-badge.gold-badge {
+  background-color: #e6c477;
+  color: #133324;
+  width: fit-content;
+  margin-bottom: 1.25rem;
+}
+
+.hero-headline {
+  font-family: Georgia, serif;
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.18;
+  margin-bottom: 1.25rem;
+}
+
+.hero-headline span {
+  color: #e6c477;
+}
+
+.hero .hero-lead {
+  font-size: 1.05rem;
+  color: #e5e7eb;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  max-width: 50ch;
+}
+
+.btn-terracotta {
+  background-color: #c15c3d;
+  color: #ffffff;
+}
+
+.btn-terracotta:hover {
+  background-color: #a84b2f;
+}
+
+.btn-outline-light {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+}
+
+.btn-outline-light:hover {
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.hero-badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  align-items: center;
+  font-size: 0.85rem;
+  color: #d1d5db;
+  margin-top: 2rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  padding-top: 1.25rem;
+}
+
+.hero-image-side {
+  height: 300px;
+  background-image: linear-gradient(to bottom, #133324 0%, rgba(19, 51, 36, 0.15) 35%, transparent 100%), url("../assets/images/hero-produce.webp");
+  background-size: cover;
+  background-position: center;
+}
+
+@media screen and (min-width: 769px) {
+  .site-header.dark-header .primary-nav {
+    order: 0;
+  }
+
+  .header-search {
+    display: block;
+  }
+
+  .hero.dark-hero-banner {
+    min-height: 530px;
+    display: flex;
+    align-items: center;
+  }
+
+  .hero-text-side {
+    width: 52%;
+    padding: 4.5rem 2rem 4.5rem 0;
+  }
+
+  .hero-image-side {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: 52%;
+    height: auto;
+    background-image: linear-gradient(to right, #133324 0%, rgba(19, 51, 36, 0.55) 22%, rgba(19, 51, 36, 0) 50%), url("../assets/images/hero-produce.webp");
+  }
+
+  .hero-headline {
+    font-size: 3rem;
+  }
+}
+
+/* ==========================================================================
+   16. Our Growers 4-in-1-Row Grid & "Inside the Farm" Spotlight Card
+   ========================================================================== */
+.growers-four-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  width: 100%;
+  align-items: stretch;
+}
+
+@media screen and (min-width: 640px) {
+  .growers-four-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (min-width: 1024px) {
+  .growers-four-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.growers-four-grid .grower-card {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 0;
+  padding: 1.35rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.growers-four-grid .grower-card h3 {
+  font-size: 1.15rem;
+  line-height: 1.3;
+  word-wrap: normal;
+  overflow-wrap: break-word;
+}
+
+.growers-four-grid .grower-card p {
+  font-size: 0.92rem;
+  line-height: 1.55;
+}
+
+.growers-four-grid .grower-card .btn {
+  width: 100%;
+  text-align: center;
+  margin-top: 1.25rem;
+}
+
+/* Option 2 Style "Inside the Farm" Video Spotlight Card */
+.farm-tour-spotlight {
+  background-color: #ffffff;
+  border: 1px solid #133324;
+  border-radius: 16px;
+  padding: 1.5rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem;
+  align-items: center;
+  box-shadow: 0 4px 16px rgba(19, 51, 36, 0.06);
+}
+
+@media screen and (min-width: 820px) {
+  .farm-tour-spotlight {
+    grid-template-columns: 1.05fr 1.25fr;
+    padding: 1.75rem 2rem;
+  }
+}
+
+.farm-tour-media video {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+  background-color: #133324;
+}
+
+.farm-tour-content h2 {
+  font-family: Georgia, serif;
+  font-size: 1.75rem;
+  color: #133324;
+  margin: 0.25rem 0 0.65rem;
+}
+
+.farm-tour-content > p {
+  color: #4b5563;
+  line-height: 1.6;
+  margin-bottom: 1.25rem;
+}
+
+.farm-tour-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.farm-tour-actions .btn-outline {
+  border-radius: 999px;
+  padding: 0.55rem 1.35rem;
+  border-color: #133324;
+  color: #133324;
+}
+
+.farm-tour-actions .btn-outline:hover {
+  background-color: #133324;
+  color: #ffffff;
+}
+
+.transcript-box {
+  margin-top: 1.15rem;
+  padding: 1rem 1.25rem;
+  background-color: #f9f7f2;
+  border-left: 3px solid #133324;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  color: #374151;
+}
+
+.transcript-box h4 {
+  color: #133324;
+  margin-bottom: 0.4rem;
+}
